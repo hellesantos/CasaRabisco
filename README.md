@@ -3,7 +3,7 @@
 site de divulgação do servidor casa rabisco no discord.
 "um lugar? casa rabisco. um hobby? rabiscar!!!"
 
-é um site estático (html, css e js, sem build). para ver, abra o `index.html` no navegador.
+é um site estático (html, css e js, sem build). no ar em https://hellesantos.github.io/CasaRabisco/ (github pages). para ver no computador, abra o `index.html` no navegador.
 
 - `config.js`: código do convite do discord e imagem do quadrinho.
 - `style.css`: todo o visual (paleta napolitano).
