@@ -3,9 +3,12 @@ import helmet from "@fastify/helmet";
 import arquivos from "@fastify/static";
 import Fastify, { type FastifyInstance } from "fastify";
 import { paginas, paginaNaoEncontrada, paginaErro } from "./paginas/index.js";
+import { paginaDePerguntas } from "./paginas/perguntas.js";
 import { montarPagina, type Pagina } from "./paginas/moldura.js";
 
 const pastaPublica = path.join(import.meta.dirname, "..", "publico");
+// O site antigo da comunidade, que agora é o FAQ. Continua com as páginas e o visual dele.
+const pastaDoFaq = path.join(import.meta.dirname, "..", "faq");
 
 export interface OpcoesDoServidor {
   modoTeste: boolean;
@@ -37,6 +40,11 @@ export async function criarServidor(opcoes: OpcoesDoServidor): Promise<FastifyIn
   });
 
   await app.register(arquivos, { root: pastaPublica, prefix: "/publico/", maxAge: "1h" });
+  await app.register(arquivos, { root: pastaDoFaq, prefix: "/faq/", decorateReply: false });
+  app.get("/faq", async (_pedido, resposta) => resposta.redirect("/faq/"));
+  app.get("/faq/perguntas.html", async (_pedido, resposta) =>
+    resposta.type("text/html; charset=utf-8").send(paginaDePerguntas.valor)
+  );
 
   if (modoTeste) {
     app.addHook("onSend", async (_pedido, resposta) => {

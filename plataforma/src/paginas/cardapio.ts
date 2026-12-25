@@ -1,33 +1,39 @@
-import { categorias, servicosDeExemplo } from "../conteudo/exemplos.js";
+import { categorias, estilos, servicos } from "../conteudo/exemplos.js";
 import { html } from "../html.js";
 import type { Pagina } from "./moldura.js";
 import { fita } from "./pecas.js";
-import { itemDoCardapio } from "./servico.js";
-
-const servicosDe = (id: string) => servicosDeExemplo.filter((s) => s.categoria === id);
-const comServicos = categorias.filter((c) => servicosDe(c.id).length > 0);
-const semServicos = categorias.filter((c) => servicosDe(c.id).length === 0);
+import { cartaoDoServico } from "./servico.js";
 
 export const cardapio: Pagina = {
   caminho: "/cardapio",
   titulo: "cardápio",
   descricao: "os serviços dos artistas da casa rabisco, com preço em reais, prazo e vagas.",
+  codigos: ["cardapio.js"],
   corpo: html`<section class="faixa listras">
   <div class="largura">
     <div class="cardapio">
       ${fita("cardápio", "t-cardapio", "h1")}
-      <p class="centro">preços a partir do valor no selo. por enquanto são serviços de exemplo: os de verdade e os filtros chegam na etapa 3.</p>
-      <p class="centro">para encomendar hoje, use o <code>/comissao</code> no discord. <a href="/faq#como-pedir">veja como pedir</a></p>
-      ${comServicos.map(
-        (c, i) => html`<section id="${c.id}" aria-labelledby="t-${c.id}">
-          <h2 class="friso-titulo" id="t-${c.id}"><span>${c.nome}</span></h2>
-          <ul class="pratos">${servicosDe(c.id).map((s, j) => itemDoCardapio(s, i + j))}</ul>
-        </section>`
-      )}
-      <section aria-labelledby="t-vazias">
-        <h2 class="friso-titulo" id="t-vazias"><span>ainda sem serviços</span></h2>
-        <ul class="vazias">${semServicos.map((c) => html`<li id="${c.id}">${c.nome}</li>`)}</ul>
-      </section>
+      <form class="filtros" action="/cardapio" data-filtros>
+        <label class="filtro-largo">buscar
+          <input type="search" name="busca" placeholder="busto, ícone, banner...">
+        </label>
+        <label>categoria
+          <select name="categoria"><option value="">todas</option>${categorias.map((c) => html`<option value="${c.id}">${c.nome}</option>`)}</select>
+        </label>
+        <label>estilo
+          <select name="estilo"><option value="">todos</option>${estilos.map((e) => html`<option>${e}</option>`)}</select>
+        </label>
+        <label>preço
+          <select name="ate"><option value="">qualquer</option>${[30, 50, 100, 150].map((v) => html`<option value="${v}">até R$ ${v}</option>`)}</select>
+        </label>
+        <label>ordem
+          <select name="ordem"><option value="">vitrine</option><option value="preco">menor preço</option><option value="prazo">menor prazo</option></select>
+        </label>
+        <label class="filtro-largo filtro-vagas"><input type="checkbox" name="vagas" value="sim"> só com vagas</label>
+      </form>
+      <p class="achados" role="status" data-achados>${servicos.length} serviços</p>
+      <ul class="pratos" data-pratos>${servicos.map(cartaoDoServico)}</ul>
+      <p class="papel centro" data-nada hidden>nada com esses filtros. <button type="button" data-limpar>limpar filtros</button></p>
     </div>
   </div>
 </section>`,

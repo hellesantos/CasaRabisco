@@ -278,7 +278,7 @@ export const temasDoFaq: readonly Tema[] = [
         id: "o-que-libera",
         pergunta: "o que cada nível libera?",
         resposta: html`<p>cada benefício vale do nível dele para cima.</p>
-          <dl class="niveis">
+          <dl class="niveis-lista">
             <div><dt>nível 5</dt><dd><b>reações:</b> reaja às mensagens no servidor inteiro.</dd></div>
             <div><dt>nível 20</dt><dd><b>mídias:</b> mande imagens e vídeos nos chats de conversa.</dd></div>
             <div><dt>nível 40</dt><dd><b>cores:</b> libera o canal das cores.</dd></div>

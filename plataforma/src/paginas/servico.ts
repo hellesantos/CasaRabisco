@@ -1,18 +1,21 @@
-import type { ServicoDeExemplo } from "../conteudo/exemplos.js";
+import { artistaDe, vagasLivres, type Servico } from "../conteudo/exemplos.js";
 import { html, type Html } from "../html.js";
-import { espacoParaArte, etiquetaExemplo, seloDePreco } from "./pecas.js";
+import { arteDeExemplo, etiquetaExemplo, seloDePreco, textoDasVagas } from "./pecas.js";
 
-const textoDasVagas = (vagas: number) =>
-  vagas === 0 ? "sem vagas" : vagas === 1 ? "1 vaga" : `${vagas} vagas`;
+const papeis = ["baunilha", "morango"] as const;
 
-const tecidos = ["morango", "baunilha", "cafe"] as const;
-
-// Um prato do cardápio: arte, preço em selo, nome, artista, vagas e prazo.
-export const itemDoCardapio = (servico: ServicoDeExemplo, posicao: number): Html => html`<li class="prato${servico.vagas === 0 && " prato-cheio"}">
-  ${espacoParaArte("arte", "600 × 600", tecidos[posicao % tecidos.length])}
-  <h3>${servico.nome}</h3>
-  ${seloDePreco(servico.precoCentavos)}
-  <p>${servico.artista}</p>
-  <p>${textoDasVagas(servico.vagas)}, ${servico.prazoDias} dias</p>
-  <p>${etiquetaExemplo}</p>
-</li>`;
+// Um serviço na vitrine. Os data-* são lidos por publico/cardapio.js para filtrar e ordenar.
+export const cartaoDoServico = (servico: Servico, posicao: number): Html => {
+  const artista = artistaDe(servico);
+  const livres = vagasLivres(artista);
+  return html`<li class="prato${livres === 0 && " prato-cheio"}" data-servico data-categoria="${servico.categoria}" data-estilo="${servico.estilo}"
+    data-preco="${servico.precoCentavos}" data-prazo="${servico.prazoDias}" data-vagas="${livres}" data-ordem="${posicao}"
+    data-texto="${`${servico.nome} ${artista.nome} ${servico.estilo}`}">
+    ${arteDeExemplo(servico.desenho, papeis[posicao % papeis.length])}
+    ${seloDePreco(servico.precoCentavos)}
+    <h3><a href="/artista/${artista.id}#servicos">${servico.nome}</a></h3>
+    <p class="prato-artista">${artista.nome}</p>
+    <p class="prato-vagas"><span>${textoDasVagas(artista)}</span> <span>${servico.prazoDias} dias</span></p>
+    <p>${etiquetaExemplo}</p>
+  </li>`;
+};

@@ -1,40 +1,51 @@
-import { artistasDeExemplo, categorias, servicosDeExemplo } from "../conteudo/exemplos.js";
+import { artistas, categorias, servicos, vagasLivres, artistaDe } from "../conteudo/exemplos.js";
 import { html } from "../html.js";
-import { linkDiscord, type Pagina } from "./moldura.js";
-import { espacoParaArte, etiquetaExemplo, figura, fita, quadro, quadroOval } from "./pecas.js";
-import { itemDoCardapio } from "./servico.js";
+import type { Pagina } from "./moldura.js";
+import { espacoParaArte, etiquetaExemplo, fita, quadroOval, textoDasVagas } from "./pecas.js";
+import { comanda } from "./quadro-de-pedidos.js";
+import { pedidosDeExemplo } from "../conteudo/exemplos.js";
+import { cartaoDoServico } from "./servico.js";
+
+const abertos = servicos.filter((s) => vagasLivres(artistaDe(s)) > 0);
+const naPrancheta = pedidosDeExemplo.filter((p) => p.etapa === "producao" || p.etapa === "revisao");
 
 export const inicio: Pagina = {
   caminho: "/",
   titulo: "início",
-  descricao: "uma comunidade de arte no discord para desenhar, aprender e encomendar comissões de artistas com autoria conferida.",
-  corpo: html`
+  descricao: "encontre artistas com autoria conferida, compare preços e vagas e organize as suas comissões.",
+  get corpo() {
+    return html`
 <section class="parede vitrine">
-  <div class="largura galeria">
+  <div class="largura">
     <div class="quadro quadro-marfim quadro-grande">
       <div class="tela convite">
-        <h1>arte feita por gente, pedida com calma</h1>
-        <p>uma comunidade de arte no discord, onde só abre comissão quem teve a autoria conferida.</p>
-        <p class="botoes">
-          <a class="botao" href="/cardapio">ver o cardápio</a>
-          <a class="botao botao-claro" href="${linkDiscord}" target="_blank" rel="noopener">entrar no discord</a>
-        </p>
-        <p class="contagem" data-contagem hidden></p>
+        <h1>quem vai desenhar a sua ideia?</h1>
+        <form class="busca" action="/cardapio" role="search">
+          <input type="search" name="busca" aria-label="buscar serviço ou artista" placeholder="busto, ícone, banner...">
+          <button class="botao">buscar</button>
+        </form>
+        <p>é artista? <a href="/atelie">organize a sua fila no ateliê</a></p>
       </div>
     </div>
-    <div class="quadrinho q1">${quadroOval(figura("bola-napolitano.webp", "morango"))}</div>
-    <div class="quadrinho q2">${quadro(figura("morangos-brilhantes.webp", "baunilha"), "chocolate")}</div>
-    <div class="quadrinho q3">${quadroOval(figura("caneca-borboleta.webp", "cafe"), "rosa")}</div>
-    <div class="quadrinho q4">${quadro(figura("casquinhas.webp", "morango"))}</div>
   </div>
   <div class="friso" aria-hidden="true"></div>
 </section>
 
+<section class="faixa listras faixa-vitrine" aria-labelledby="t-abertas">
+  <div class="largura">
+    <div class="cardapio">
+      ${fita("comissões abertas", "t-abertas")}
+      <ul class="pratos">${abertos.map(cartaoDoServico)}</ul>
+      <p class="centro"><a class="botao" href="/cardapio">ver o cardápio todo</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="faixa toalha" aria-labelledby="t-categorias">
   <div class="largura">
-    ${fita("o que você procura?", "t-categorias")}
+    <h2 class="placa-titulo" id="t-categorias">escolha por categoria</h2>
     <ul class="etiquetas">
-      ${categorias.map((c) => html`<li><a href="/cardapio#${c.id}">${c.nome}</a></li>`)}
+      ${categorias.map((c) => html`<li><a href="/cardapio?categoria=${c.id}">${c.nome}</a></li>`)}
     </ul>
   </div>
 </section>
@@ -43,13 +54,13 @@ export const inicio: Pagina = {
   <div class="largura">
     ${fita("artistas em destaque", "t-destaque")}
     <ul class="destaques">
-      ${artistasDeExemplo.map(
+      ${artistas.map(
         (a, i) => html`<li>
-          ${quadroOval(espacoParaArte("obra", "600 × 750", i === 0 ? "morango" : "baunilha"), i === 0 ? "marfim" : "rosa")}
+          ${quadroOval(espacoParaArte("obra", "600 × 750", i === 0 ? "morango" : "baunilha"), a.cor)}
           <div class="plaquinha">
-            <h3>${a.nome}</h3>
+            <h3><a href="/artista/${a.id}">${a.nome}</a></h3>
             <p>${a.faz}</p>
-            <p>${a.aberto ? "comissões abertas" : "comissões fechadas"}</p>
+            <p><b>${textoDasVagas(a)}</b></p>
             <p>${etiquetaExemplo}</p>
           </div>
         </li>`
@@ -58,34 +69,35 @@ export const inicio: Pagina = {
   </div>
 </section>
 
-<section class="faixa listras" aria-labelledby="t-abertas">
-  <div class="largura">
-    <div class="cardapio">
-      ${fita("comissões abertas", "t-abertas")}
-      <ul class="pratos">${servicosDeExemplo.filter((s) => s.vagas > 0).map(itemDoCardapio)}</ul>
-      <p class="centro"><a class="botao" href="/cardapio">ver o cardápio todo</a></p>
+<section class="faixa parede parede-creme" aria-labelledby="t-planejar">
+  <div class="largura planejar">
+    <div>
+      <h2 class="titulo" id="t-planejar">planeje sem se perder</h2>
+      <p><b>quem encomenda</b> vê a fila, o prazo, o preço e as regras antes de pedir.</p>
+      <p><b>quem desenha</b> tem um ateliê com os pedidos por etapa, as vagas e um calendário de prazos.</p>
+      <p><a class="botao" href="/atelie">abrir o ateliê de exemplo</a></p>
+    </div>
+    <div class="prancheta" aria-label="exemplo de pedidos no ateliê" role="group">
+      <h3>em andamento ${etiquetaExemplo}</h3>
+      <ul>${naPrancheta.map((p) => comanda(p, new Date()))}</ul>
     </div>
   </div>
 </section>
 
-<section class="faixa parede parede-creme" aria-labelledby="t-casa">
-  <div class="largura casa">
-    <div class="casa-mascote">${quadro(espacoParaArte("mascote", "600 × 600", "morango"), "chocolate")}</div>
-    <div>
-      <h2 class="titulo" id="t-casa">um lugar? casa rabisco.<br>um hobby? rabiscar!</h2>
-      <p>feita por artistas, para artistas. aqui você mostra o que cria, troca ideia, participa de desafios e encomenda arte de quem passou pela verificação.</p>
-      <p><a href="/faq">todas as perguntas sobre a casa</a></p>
-    </div>
-    <div class="receita">
-      <img class="receita-laco" src="/publico/imagens/laco.webp" alt="">
-      <h2>receita do selo</h2>
-      <ol>
-        <li>a pessoa manda provas de que as artes são dela.</li>
-        <li>as peritas analisam a autoria, o histórico e as obras.</li>
-        <li>com o selo, ela pode abrir comissões.</li>
-      </ol>
-      <p>o selo ajuda a escolher, mas não é garantia de reembolso. <a href="/faq#verificacao">saiba mais</a></p>
-    </div>
+<section class="comunidade" aria-labelledby="t-comunidade">
+  <div class="largura">
+    <h2 id="t-comunidade">faq da comunidade</h2>
+    <p>a casa rabisco também é um servidor no discord. o cantinho da comunidade explica tudo:</p>
+    <ul>
+      <li><a href="/faq/">a casa</a></li>
+      <li><a href="/faq/comissoes.html">comissões</a></li>
+      <li><a href="/faq/loja.html">loja</a></li>
+      <li><a href="/faq/eventos.html">eventos</a></li>
+      <li><a href="/faq/niveis.html">níveis</a></li>
+      <li><a href="/faq/equipe.html">equipe</a></li>
+      <li class="larga"><a href="/faq/perguntas.html">todas as perguntas</a></li>
+    </ul>
   </div>
-</section>`,
+</section>`;
+  },
 };

@@ -1,12 +1,13 @@
 import { html } from "../html.js";
+import { paginasDosArtistas } from "./artista.js";
+import { atelie } from "./atelie.js";
 import { cardapio } from "./cardapio.js";
 import { conta } from "./conta.js";
-import { faq } from "./faq.js";
 import { inicio } from "./inicio.js";
 import type { Pagina } from "./moldura.js";
 
 // Página nova? Crie o arquivo nesta pasta e acrescente aqui.
-export const paginas: readonly Pagina[] = [inicio, cardapio, faq, conta];
+export const paginas: readonly Pagina[] = [inicio, cardapio, ...paginasDosArtistas, atelie, conta];
 
 export const paginaNaoEncontrada: Pagina = {
   caminho: "/404",

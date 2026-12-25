@@ -2,7 +2,9 @@
 
 O site novo, feito em etapas. Fica separado: o site que está no ar são os arquivos da pasta de cima, e nada aqui mexe neles.
 
-**Etapa 1, pronta:** base visual, navegação e FAQ. Artistas, serviços e preços são exemplos.
+O **início** é a plataforma de comissões: vitrine, cardápio, página do artista e ateliê (planejamento). O site antigo virou o **FAQ da comunidade**, em `/faq/`, com as páginas e o visual dele.
+
+**Etapa 1, em aprovação:** visual e navegação. Artistas, serviços, preços e pedidos são exemplos. Ainda não há login, banco de dados nem pedido de verdade.
 
 ## Como abrir
 
@@ -22,8 +24,12 @@ O `.env` é opcional nesta etapa. As opções estão explicadas no `.env.example
 
 | Quero mudar | Arquivo |
 | --- | --- |
-| textos do FAQ | `src/conteudo/faq.ts` |
-| exemplos e categorias | `src/conteudo/exemplos.ts` |
+| páginas do FAQ da comunidade (o site antigo) | `faq/` (o visual delas fica em `faq/style.css`) |
+| página "perguntas" do FAQ | `src/conteudo/faq.ts` |
+| artistas, serviços e pedidos de exemplo, categorias | `src/conteudo/exemplos.ts` |
+| esboços das artes de exemplo | `src/paginas/desenhos.ts` |
+| filtros do cardápio | `publico/cardapio.js` |
+| botões do ateliê | `publico/atelie.js` |
 | textos de uma página | `src/paginas/` (um arquivo por página) |
 | menu, rodapé e faixa de teste | `src/paginas/moldura.ts` |
 | cores, letras e espaços | `publico/estilo.css` (as cores ficam no começo) |
@@ -39,7 +45,4 @@ O `.env` é opcional nesta etapa. As opções estão explicadas no `.env.example
 2. Na página, troque `${espacoParaArte("mascote", "600 × 600", "morango")}` por
    `${html`<img class="tela" src="/publico/imagens/mascote.webp" alt="descreva a arte aqui">`}`.
 
-As figurinhas da parede do início (sorvete, morangos, caneca e casquinhas) são as do site atual
-e podem ser trocadas em `src/paginas/inicio.ts`, na parte `figura(...)`.
-
-Letra: Quicksand, licença OFL (`publico/fontes/LICENCA-quicksand.txt`).
+Letras: Quicksand e, no FAQ, Dancing Script. As duas têm licença OFL (`publico/fontes/`).

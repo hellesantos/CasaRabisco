@@ -1,4 +1,7 @@
+import type { Artista } from "../conteudo/exemplos.js";
+import { vagasLivres } from "../conteudo/exemplos.js";
 import { html, type Html } from "../html.js";
+import { esboco, type Desenho } from "./desenhos.js";
 
 // Peças de visual usadas em várias páginas. As molduras são imagens feitas por ferramentas/ornamentos.py.
 
@@ -9,9 +12,9 @@ type Cor = "morango" | "baunilha" | "cafe";
 export const espacoParaArte = (oQue: string, tamanho: string, cor: Cor = "baunilha"): Html =>
   html`<div class="tela espaco-arte tecido-${cor}"><p><b>${oQue}</b> ${tamanho}</p></div>`;
 
-// Um adesivo (ou uma arte pequena) sobre um fundo de tecido, para pôr dentro de um quadro.
-export const figura = (arquivo: string, cor: Cor): Html =>
-  html`<div class="tela figura tecido-${cor}"><img src="/publico/imagens/${arquivo}" alt=""></div>`;
+// Papel com um esboço, no lugar de uma arte pronta.
+export const arteDeExemplo = (desenho: Desenho, cor: Cor = "baunilha"): Html =>
+  html`<div class="tela arte tecido-${cor}">${esboco(desenho)}</div>`;
 
 export const quadro = (miolo: Html, cor: "marfim" | "chocolate" = "marfim"): Html =>
   html`<div class="quadro quadro-${cor}">${miolo}</div>`;
@@ -51,7 +54,15 @@ const contorno = (() => {
 
 const dinheiro = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
 
+export const reais = (centavos: number): string => `R$ ${dinheiro.format(centavos / 100)}`;
+
+export const textoDasVagas = (a: Artista): string => {
+  if (a.situacao !== "abertas") return `comissões ${a.situacao}`;
+  const livres = vagasLivres(a);
+  return livres === 0 ? "fila cheia" : livres === 1 ? "1 vaga" : `${livres} vagas`;
+};
+
 export const seloDePreco = (precoCentavos: number): Html => html`<p class="selo-preco">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="${contorno}"/><circle cx="50" cy="50" r="39"/></svg>
-  <span class="so-leitor">a partir de </span><span>R$ ${dinheiro.format(precoCentavos / 100)}</span>
+  <span class="so-leitor">a partir de </span><span>${reais(precoCentavos)}</span>
 </p>`;
