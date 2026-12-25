@@ -8,6 +8,6 @@ site de divulgação do servidor casa rabisco no discord.
 - `config.js`: código do convite do discord e imagem do quadrinho.
 - `style.css`: todo o visual (paleta napolitano).
 - `site.js`: convite, contagem de pessoas, brilhinhos, rastro do mouse e o dedé.
-- `assets/`: logo, laços e adesivos.
+- `assets/`: logo, laços e adesivos (adesivos em webp de até 360 px, para o site abrir rápido).
 
 logo por c3ntopeia.

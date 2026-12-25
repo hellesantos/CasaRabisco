@@ -287,7 +287,7 @@ mark { background: var(--morango-claro); color: var(--chocolate-escuro); padding
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  background: url("assets/flor.png") center / contain no-repeat;
+  background: url("assets/flor.webp") center / contain no-repeat;
   filter: drop-shadow(0 3px 0 var(--morango-forte)) drop-shadow(0 6px 8px rgb(62 34 25 / 0.2));
   transform: rotate(12deg);
 }
@@ -643,7 +643,7 @@ a.ladrilho { text-decoration: none; }
 /* ---------- cursor: morango (normal) e maçã rosa (links). os desenhos em svg ficam de reserva ---------- */
 @media (pointer: fine) {
   html { cursor: url("assets/cursor-morango.png") 5 4, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 24C6 18 2 14 2 9a5.5 5.5 0 0 1 12-2a5.5 5.5 0 0 1 12 2c0 5-4 9-12 15Z' fill='%23f7b6cf' stroke='%233e2219' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.8' fill='white'/%3E%3C/svg%3E") 6 6, auto; }
-  a, button, label, .ladrilho { cursor: url("assets/cursor-maca.png") 6 6, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M7 13L14 31L21 13Z' fill='%23e8b583' stroke='%233e2219' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 17h8M11.5 21h5' stroke='%23b98364' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='9' r='7.5' fill='%23f7b6cf' stroke='%233e2219' stroke-width='2'/%3E%3Ccircle cx='11' cy='6.5' r='1.6' fill='white'/%3E%3C/svg%3E") 14 2, pointer; }
+  a, button, label, summary, .ladrilho { cursor: url("assets/cursor-maca.png") 6 6, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M7 13L14 31L21 13Z' fill='%23e8b583' stroke='%233e2219' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 17h8M11.5 21h5' stroke='%23b98364' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='9' r='7.5' fill='%23f7b6cf' stroke='%233e2219' stroke-width='2'/%3E%3Ccircle cx='11' cy='6.5' r='1.6' fill='white'/%3E%3C/svg%3E") 14 2, pointer; }
 }
 
 /* ---------- rastro de brilhos seguindo o mouse ---------- */
@@ -692,9 +692,9 @@ a.ladrilho { text-decoration: none; }
   font-size: 0.92rem;
   line-height: 1.4;
   white-space: pre-line;
-  transition: opacity 0.25s, transform 0.25s;
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
 }
-.dede-balao.escondido { opacity: 0; transform: translateY(8px) scale(0.95); pointer-events: none; }
+.dede-balao.escondido { visibility: hidden; opacity: 0; transform: translateY(8px) scale(0.95); pointer-events: none; }
 .dede-nome { display: block; font-family: var(--script); font-size: 1.2rem; font-weight: 700; color: var(--morango-texto); white-space: normal; }
 .dede-fechar {
   position: absolute;
@@ -738,8 +738,31 @@ a.ladrilho { text-decoration: none; }
 @keyframes deslizar-menu { to { background-position: 36px 0; } }
 @keyframes deslizar-linhas { to { background-position: 20px 0, 0 0; } }
 
+/* ---------- dúvidas frequentes ---------- */
+.duvidas details { border-bottom: 1.5px solid var(--morango); }
+.duvidas details:last-child { border-bottom: 0; }
+.duvidas summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0;
+  list-style: none;
+  font-weight: 700;
+  color: var(--chocolate);
+}
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::before { content: "♥"; color: var(--morango-forte); }
+.duvidas summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--morango-texto); }
+.duvidas details[open] summary::after { content: "−"; }
+.duvidas summary:focus-visible { outline: 3px solid var(--morango-forte); outline-offset: 3px; }
+.duvidas details p:last-child { margin: 0 0 0.9rem; padding-left: 1.6rem; }
+
+/* botão do discord logo abaixo do logo (só no celular; no computador o menu já fica à vista) */
+.botao-topo { display: none; }
+
 /* ---------- celular ---------- */
 @media (max-width: 860px) {
+  .botao-topo { display: inline-block; margin-top: 1rem; }
   .painel { grid-template-columns: 1fr; }
   .coluna-esquerda { padding: 2rem 1.5rem 1.5rem; }
   .retrato { width: min(220px, 70%); margin: 1rem auto; }

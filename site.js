@@ -38,7 +38,8 @@
     }, { passive: true });
   }
 
-  // o dedé no cantinho: uma fala de boas-vindas por página e outras quando clicam nele
+  // o dedé no cantinho: fala sozinho só na primeira visita. depois, o primeiro clique em cada
+  // página mostra a fala daquela página, e os próximos mostram outras
   const pagina = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
   const boasVindas = {
     index: "oi… eu sou o dedé, o mascote da casa ♡\nclica em mim se quiser conversar",
@@ -63,18 +64,23 @@
   dede.className = "dede";
   dede.innerHTML = `
     <p class="dede-balao escondido" aria-live="polite"><span class="dede-nome">dedé</span><span class="dede-texto"></span><button class="dede-fechar" type="button" aria-label="fechar o balão">×</button></p>
-    <button class="dede-botao" type="button" aria-label="falar com o dedé"><img src="assets/cervinho.gif" alt=""></button>`;
+    <button class="dede-botao" type="button" aria-label="falar com o dedé"><img src="assets/cervinho.webp" alt=""></button>`;
   document.body.appendChild(dede);
   const balao = dede.querySelector(".dede-balao");
   const texto = dede.querySelector(".dede-texto");
-  let timer, atual = -1;
+  let timer, atual = -1, jaFalou = false;
   const mostrar = (frase) => {
     texto.textContent = frase;
     balao.classList.remove("escondido");
     clearTimeout(timer);
-    timer = setTimeout(() => balao.classList.add("escondido"), 9000);
+    timer = setTimeout(() => balao.classList.add("escondido"), 7000);
   };
   dede.querySelector(".dede-botao").addEventListener("click", () => {
+    if (!jaFalou && boasVindas[pagina]) {
+      jaFalou = true;
+      mostrar(boasVindas[pagina]);
+      return;
+    }
     let i;
     do { i = Math.floor(Math.random() * falas.length); } while (i === atual && falas.length > 1);
     atual = i;
@@ -83,11 +89,19 @@
   dede.querySelector(".dede-fechar").addEventListener("click", () => {
     clearTimeout(timer);
     balao.classList.add("escondido");
-    try { sessionStorage.setItem("dede-quieto", "1"); } catch (_) {}
   });
-  let quieto = false;
-  try { quieto = sessionStorage.getItem("dede-quieto") === "1"; } catch (_) {}
-  if (!quieto) setTimeout(() => mostrar(boasVindas[pagina] || falas[0]), 1200);
+  let jaVisitou = false;
+  try {
+    jaVisitou = localStorage.getItem("dede-oi") === "1";
+    localStorage.setItem("dede-oi", "1");
+  } catch (_) {}
+  if (!jaVisitou) {
+    setTimeout(() => {
+      if (jaFalou) return;
+      jaFalou = true;
+      mostrar(boasVindas[pagina] || falas[0]);
+    }, 1200);
+  }
 
   const convite = (config.convite || "").trim();
   document.querySelectorAll("[data-convite]").forEach((a) => {
