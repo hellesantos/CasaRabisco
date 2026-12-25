@@ -7,7 +7,7 @@ import { paginas } from "../src/paginas/index.js";
 // Junta todas as páginas num arquivo só (previa.html), para abrir no celular sem servidor.
 const raiz = path.join(import.meta.dirname, "..");
 const ler = (arquivo: string) => fs.readFileSync(path.join(raiz, "publico", arquivo));
-const tipos: Record<string, string> = { ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const tipos: Record<string, string> = { ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 
 const embutir = (texto: string) =>
   texto.replace(/\/publico\/((?:imagens|fontes)\/[\w.-]+)/g, (_tudo, arquivo: string) =>
@@ -20,6 +20,7 @@ function irPara(caminho, ancora) {
   const tela = telas.find((t) => t.dataset.tela === caminho);
   if (!tela) return;
   telas.forEach((t) => { t.hidden = t !== tela; });
+  document.body.className = caminho === "/" ? "na-entrada" : "por-dentro";
   document.querySelectorAll(".menu a").forEach((a) => {
     if (a.getAttribute("href") === caminho) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -46,7 +47,7 @@ const documento = html`<!doctype html>
 <title>casa rabisco (prévia)</title>
 <style>${new Html(ler("estilo.css").toString())}</style>
 </head>
-<body>
+<body class="na-entrada">
 ${faixaDeTeste}
 ${cabecalho("/")}
 ${paginas.map((p) => html`<main data-tela="${p.caminho}"${p.caminho !== "/" && " hidden"}>${p.corpo}</main>`)}

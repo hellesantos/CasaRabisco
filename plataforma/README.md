@@ -27,14 +27,19 @@ O `.env` é opcional nesta etapa. As opções estão explicadas no `.env.example
 | textos de uma página | `src/paginas/` (um arquivo por página) |
 | menu, rodapé e faixa de teste | `src/paginas/moldura.ts` |
 | cores, letras e espaços | `publico/estilo.css` (as cores ficam no começo) |
-| moldura e laço | `publico/imagens/moldura.svg` e `laco.svg` |
+| molduras, friso e papel de parede | `ferramentas/ornamentos.py` (desenha e salva em `publico/imagens/`) |
+| renda | `publico/imagens/renda.svg` |
+| fita dos títulos e selo de preço | `src/paginas/pecas.ts` |
 | convite do Discord | `src/config.ts` |
 | segurança e endereços | `src/servidor.ts` |
 
 ## Como colocar uma arte sua
 
 1. Salve a imagem em `publico/imagens/`, por exemplo `mascote.webp`.
-2. Na página, troque `${espacoParaArte("mascote", "600 × 600")}` por
-   `<img src="/publico/imagens/mascote.webp" alt="descreva a arte aqui" width="600" height="600">`.
+2. Na página, troque `${espacoParaArte("mascote", "600 × 600", "morango")}` por
+   `${html`<img class="tela" src="/publico/imagens/mascote.webp" alt="descreva a arte aqui">`}`.
+
+As figurinhas da parede do início (sorvete, morangos, caneca e casquinhas) são as do site atual
+e podem ser trocadas em `src/paginas/inicio.ts`, na parte `figura(...)`.
 
 Letra: Quicksand, licença OFL (`publico/fontes/LICENCA-quicksand.txt`).

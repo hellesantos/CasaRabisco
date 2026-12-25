@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <!-- renda da casa rabisco, com uma fita café passada por dentro. repete na horizontal -->
+  <path fill="#FFF5E8" fill-rule="evenodd" d="M0 0H40V17A3.500 3.500 0 0 1 36.800 21.500A17.500 17.500 0 0 1 3.200 21.500A3.500 3.500 0 0 1 0 17ZM32.6 20.6a1.7 1.7 0 1 0 -3.4 0a1.7 1.7 0 1 0 3.4 0ZM28.5 26.3a1.7 1.7 0 1 0 -3.4 0a1.7 1.7 0 1 0 3.4 0ZM21.7 28.5a1.7 1.7 0 1 0 -3.4 0a1.7 1.7 0 1 0 3.4 0ZM14.9 26.3a1.7 1.7 0 1 0 -3.4 0a1.7 1.7 0 1 0 3.4 0ZM10.8 20.6a1.7 1.7 0 1 0 -3.4 0a1.7 1.7 0 1 0 3.4 0ZM20 26C15.5 23 15.5 17.500 20 15C24.5 17.500 24.5 23 20 26Z"/>
+  <path fill="none" stroke="#BDA58D" stroke-width=".7" d="M0 17A3.500 3.500 0 0 0 3.200 21.500A17.500 17.500 0 0 0 36.800 21.500A3.500 3.500 0 0 0 40 17"/>
+  <rect x="4" y="3.500" width="32" height="6" rx="1.500" fill="#49352D"/>
+  <path d="M0 6.500H4M36 6.500H40" stroke="#BDA58D" stroke-width="1"/>
+</svg>

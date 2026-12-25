@@ -18,6 +18,7 @@ export const servicosDeExemplo = [
   { categoria: "ilustracao", nome: "corpo inteiro", artista: "artista de exemplo B", precoCentavos: 9000, vagas: 1, prazoDias: 20 },
   { categoria: "pixel-art", nome: "ícone em pixel art", artista: "artista de exemplo C", precoCentavos: 2500, vagas: 0, prazoDias: 7 },
   { categoria: "design-grafico", nome: "banner para perfil", artista: "artista de exemplo A", precoCentavos: 6000, vagas: 3, prazoDias: 12 },
+  { categoria: "concept-art", nome: "ficha de personagem", artista: "artista de exemplo B", precoCentavos: 12000, vagas: 1, prazoDias: 25 },
 ] as const;
 
 export type ServicoDeExemplo = (typeof servicosDeExemplo)[number];
