@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+# segredos e dados: nunca publicar
+.env
+.env.*
+!.env.example
+dados/
+
+# gerado por "npm run previa"
+previa.html

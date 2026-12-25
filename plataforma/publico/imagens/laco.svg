@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 60" width="96" height="60">
+  <!-- laço da casa rabisco -->
+  <g fill="#E8A1AD" stroke="#49352D" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M43 30C38 40 31 50 22 57L20 49L12 50C22 43 32 34 42 26Z"/>
+    <path d="M53 30C58 40 65 50 74 57L76 49L84 50C74 43 64 34 54 26Z"/>
+    <path d="M42 22C32 6 14 1 6 7C1 14 1 29 7 36C17 41 33 35 42 26Z"/>
+    <path d="M54 22C64 6 82 1 90 7C95 14 95 29 89 36C79 41 63 35 54 26Z"/>
+    <path d="M40 22C27 20 20 21 15 24M56 22C69 20 76 21 81 24" fill="none" stroke-width="2"/>
+    <rect x="40" y="15" width="16" height="18" rx="6" fill="#D98D9C"/>
+  </g>
+</svg>

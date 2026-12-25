@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 180 180" width="180" height="180" fill="none">
+  <!-- moldura da casa rabisco: um canto desenhado e espelhado quatro vezes. usada com border-image, fatia de 60 -->
+  <defs><g id="canto">
+    <path d="M60 14H40C24 14 14 24 14 40V60" stroke="#D98D9C" stroke-width="4"/>
+    <path d="M44 14C34 1 13 0 8 9C5 16 13 23 19 17M14 44C1 34 0 13 9 8C16 5 23 13 17 19" stroke="#D98D9C" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M60 25H46Q25 25 25 46V60" stroke="#654333" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="2.5" fill="#654333"/>
+  </g></defs>
+  <path d="M40 14H140C156 14 166 24 166 40V140C166 156 156 166 140 166H40C24 166 14 156 14 140V40C14 24 24 14 40 14Z" fill="#FFF5E8"/>
+  <use xlink:href="#canto"/>
+  <use xlink:href="#canto" transform="matrix(-1 0 0 1 180 0)"/>
+  <use xlink:href="#canto" transform="matrix(1 0 0 -1 0 180)"/>
+  <use xlink:href="#canto" transform="matrix(-1 0 0 -1 180 180)"/>
+  <path d="M59 14H121M59 166H121M14 59V121M166 59V121" stroke="#D98D9C" stroke-width="4"/>
+  <path d="M59 25H121M59 155H121M25 59V121M155 59V121" stroke="#654333" stroke-width="1.5"/>
+</svg>

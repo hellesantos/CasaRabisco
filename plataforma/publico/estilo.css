@@ -1,0 +1,276 @@
+/* casa rabisco: cafeteria napolitana. Começa pelo celular; telas maiores ficam no fim do arquivo. */
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("/publico/fontes/quicksand.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --morango: #E8A1AD;
+  --rosa-antigo: #D98D9C;
+  --baunilha: #F3E7D2;
+  --marfim: #FFF5E8;
+  --chocolate: #654333;
+  --cafe: #49352D;
+  --cappuccino: #BDA58D;
+
+  /* Contraste (mínimo para texto: 4,5). Rosa e cappuccino: só em fundos, bordas e detalhes.
+     café em marfim 10,6 · café em baunilha 9,4 · chocolate em marfim 8,1 · café em morango 5,5 */
+  --linha: 2px solid var(--chocolate);
+  --borda-dupla: 5px double var(--chocolate);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cafe);
+  color: var(--cafe);
+  font: 500 1.0625rem/1.6 "Quicksand", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; }
+code { font: inherit; font-weight: 700; }
+main:focus { outline: none; }
+
+:focus-visible { outline: 3px solid var(--cafe); outline-offset: 3px; }
+.topo :focus-visible, .rodape :focus-visible, .vitrine :focus-visible { outline-color: var(--morango); }
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--marfim);
+  border: var(--linha);
+}
+.pular:focus { top: 0.5rem; }
+
+.largura { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.estreita { max-width: 44rem; }
+.centro { text-align: center; }
+
+/* ---------- faixa de teste ---------- */
+.aviso-teste { padding: 0.5rem 1rem; background: var(--morango); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; text-align: center; }
+
+/* ---------- topo com toldo ---------- */
+.topo { position: relative; z-index: 2; background: var(--cafe); color: var(--marfim); }
+.topo-dentro { display: grid; grid-template-columns: 1fr auto; align-items: center; padding-top: 0.5rem; }
+.marca { font-size: 1.375rem; font-weight: 700; text-decoration: none; padding: 0.4rem 0; }
+.topo-discord { display: flex; align-items: center; min-height: 44px; font-weight: 700; }
+.menu { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+.menu a { display: flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
+.menu a:hover { border-color: var(--rosa-antigo); }
+.menu a[aria-current] { border-color: var(--morango); font-weight: 700; }
+
+.toldo {
+  height: 28px;
+  margin-bottom: -28px;
+  background: repeating-linear-gradient(90deg, var(--morango) 0 28px, var(--marfim) 28px 56px);
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat, radial-gradient(circle at 14px 14px, #000 13.5px, transparent 14px) 0 0 / 28px 28px repeat-x;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat, radial-gradient(circle at 14px 14px, #000 13.5px, transparent 14px) 0 0 / 28px 28px repeat-x;
+}
+
+/* ---------- faixas de cor das seções ---------- */
+.faixa { padding: 3rem 0; }
+.faixa:first-child, main > .faixa:first-of-type { padding-top: 4.25rem; }
+.faixa-marfim { background: var(--marfim); }
+.faixa-baunilha { background: var(--baunilha); }
+.faixa-listras, .vitrine { background: repeating-linear-gradient(90deg, var(--cafe) 0 28px, var(--chocolate) 28px 56px); }
+
+.titulo { margin-bottom: 1.5rem; font-size: 1.75rem; font-weight: 700; text-align: center; }
+
+/* ---------- moldura ornamentada (publico/imagens/moldura.svg) ---------- */
+.moldura {
+  position: relative;
+  border: 38px solid transparent;
+  /* "fill" pinta também o miolo, para a moldura funcionar em qualquer fundo */
+  border-image: url("/publico/imagens/moldura.svg") 60 fill / 38px stretch;
+}
+.moldura::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -52px;
+  width: 68px;
+  height: 43px;
+  transform: translateX(-50%);
+  background: url("/publico/imagens/laco.svg") center / contain no-repeat;
+}
+
+/* ---------- vitrine (alto do início) ---------- */
+.vitrine { padding: 4.5rem 0 3rem; color: var(--marfim); }
+.vitrine-dentro { display: grid; gap: 1.75rem; justify-items: center; }
+.moldura-logo { width: min(260px, 74vw); }
+.moldura-logo img { width: 100%; height: auto; margin: -14% 0; }
+.vitrine-texto { max-width: 34rem; padding: 1.5rem 1.25rem; background: var(--cafe); border: 5px double var(--rosa-antigo); text-align: center; }
+.vitrine h1 { font-size: 1.875rem; font-weight: 700; }
+.vitrine-texto p { margin-top: 1rem; }
+.vitrine-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.contagem { font-weight: 600; }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.5rem 1.4rem;
+  background: var(--morango);
+  color: var(--cafe);
+  border: 2px solid var(--cafe);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--morango);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.botao:hover { background: var(--marfim); }
+.botao-vazado { background: transparent; color: var(--marfim); border-color: var(--marfim); box-shadow: none; }
+.botao-vazado:hover { color: var(--cafe); }
+
+/* ---------- categorias: rótulos com borda dupla ---------- */
+.categorias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; list-style: none; }
+.categorias li { display: grid; }
+.categorias a {
+  display: grid;
+  place-items: center;
+  min-height: 60px;
+  padding: 0.4rem;
+  background: var(--marfim);
+  border: var(--borda-dupla);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.categorias a:hover { background: var(--morango); }
+
+/* ---------- artistas em destaque ---------- */
+.destaques { display: grid; gap: 2.75rem; padding-top: 1rem; list-style: none; }
+.destaques li { width: min(240px, 100%); margin-inline: auto; text-align: center; }
+.destaques .moldura { margin-bottom: 1rem; }
+.destaques h3 { font-size: 1.25rem; }
+
+.espaco-arte {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--baunilha);
+  border: 2px dashed var(--chocolate);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.quadrado { aspect-ratio: 1; }
+.retrato { aspect-ratio: 4 / 5; }
+.paisagem { aspect-ratio: 3 / 2; }
+
+.etiqueta-exemplo { display: inline-block; padding: 0 0.5em; border: 1.5px dashed var(--chocolate); border-radius: 4px; font-size: 0.875rem; font-weight: 700; }
+
+/* ---------- cardápio ---------- */
+.carta { max-width: 46rem; margin-inline: auto; padding: 2rem 1rem; background: var(--marfim); border: var(--borda-dupla); outline: 8px solid var(--marfim); }
+.carta > p { margin-top: 0.75rem; }
+.carta > .titulo { margin-bottom: 0.5rem; font-size: 2rem; }
+.carta-parte { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.carta-parte h2 { padding-bottom: 0.4rem; border-bottom: 3px solid var(--rosa-antigo); font-size: 1.375rem; }
+.carta-vazia { padding-top: 0.75rem; color: var(--chocolate); }
+
+.itens { list-style: none; }
+.item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.75rem; padding: 1rem 0; }
+.item + .item { border-top: 2px dotted var(--cappuccino); }
+.itens + p { margin-top: 1rem; }
+.item h3 { font-size: 1.1875rem; }
+.item-detalhes { color: var(--chocolate); font-size: 0.9375rem; }
+
+.selo-preco { position: relative; display: grid; place-items: center; width: 102px; height: 102px; flex: none; }
+.selo-preco svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.selo-preco path { fill: var(--morango); }
+.selo-preco circle { fill: none; stroke: var(--cafe); stroke-width: 1.5; }
+.selo-preco p { position: relative; display: grid; justify-items: center; line-height: 1.15; font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
+.selo-preco small { font-size: 0.75rem; }
+.item-cheio .selo-preco path { fill: var(--baunilha); }
+
+/* ---------- sobre a casa ---------- */
+.casa { display: grid; gap: 3.5rem; }
+.casa-texto .titulo { text-align: left; }
+.casa-texto p + p { margin-top: 0.9rem; }
+.casa-mascote { width: min(280px, 100%); margin-inline: auto; }
+
+/* ---------- faq ---------- */
+.faq-topo { padding-bottom: 2rem; }
+.faq-topo .titulo { margin-bottom: 0.75rem; }
+.faq-topo .categorias { grid-template-columns: repeat(2, 1fr); margin-top: 1.25rem; }
+main > .faq-topo + .faixa { padding-top: 2.5rem; }
+.tema { scroll-margin-top: 1rem; }
+.tema + .tema { margin-top: 2.75rem; }
+.tema-topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 3px solid var(--rosa-antigo); }
+.tema-topo h2 { padding: 0.5rem 0; font-size: 1.5rem; }
+.abrir-todas { flex: none; min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; font-size: 0.9375rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+details { border-bottom: 2px dotted var(--cappuccino); scroll-margin-top: 1rem; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; padding: 0.6rem 0; font-weight: 700; line-height: 1.35; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+/* o sinal de + vira − quando a pergunta abre */
+summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--chocolate) 0 0) center / 100% 3px no-repeat, linear-gradient(var(--chocolate) 0 0) center / 3px 100% no-repeat; }
+details[open] > summary::after { background-size: 100% 3px, 3px 0; }
+.resposta { padding-bottom: 1.25rem; }
+.resposta > * + * { margin-top: 0.75rem; }
+.resposta ul, .resposta ol, .lista { padding-left: 1.4rem; }
+.resposta li + li, .lista li + li { margin-top: 0.4rem; }
+.resposta li::marker, .lista li::marker { color: var(--chocolate); font-weight: 700; }
+.niveis > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; padding: 0.4rem 0; }
+.niveis dt { font-weight: 700; }
+.faq-fim { margin-top: 3rem; }
+.faq-fim .botao { margin-top: 1rem; }
+
+.estreita > p + p, .estreita > .lista, .lista + p { margin-top: 1rem; }
+
+/* ---------- rodapé ---------- */
+.rodape { background: var(--cafe); color: var(--marfim); border-top: 6px double var(--rosa-antigo); }
+.rodape-dentro { display: grid; gap: 1rem; padding: 2rem 0 2.5rem; font-size: 0.9375rem; }
+.rodape-marca { font-size: 1.375rem; font-weight: 700; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.rodape nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+.rodape p { max-width: 38rem; }
+
+/* ---------- telas maiores ---------- */
+@media (min-width: 48rem) {
+  .topo-dentro { grid-template-columns: auto 1fr auto; gap: 2rem; padding-top: 0; }
+  .menu { order: 0; grid-column: auto; justify-content: center; gap: 2rem; }
+  .menu a { min-height: 60px; }
+  .titulo { font-size: 2.125rem; }
+  .faixa { padding: 4rem 0; }
+  .vitrine { padding: 6rem 0 4.5rem; }
+  .vitrine-dentro { grid-template-columns: auto 1fr; align-items: center; gap: 3rem; }
+  .moldura-logo { width: 320px; }
+  .vitrine-texto { justify-self: start; padding: 2rem; text-align: left; }
+  .vitrine h1 { font-size: 2.5rem; }
+  .vitrine-botoes { justify-content: flex-start; }
+  .destaques { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .destaques li { width: min(300px, 100%); }
+  .faq-topo .categorias { grid-template-columns: repeat(5, 1fr); }
+  .carta { padding: 2.5rem; }
+  .casa { grid-template-columns: 1fr 300px; align-items: center; }
+}
+
+/* ---------- quem prefere menos animação ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
